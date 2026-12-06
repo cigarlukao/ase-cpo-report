@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>光進銅退、AI ASIC 浪潮與日月光（3711）機運分析報告</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --primary-text: #ffffff;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --primary-text: #ffffff;
+      --success: #34d399;
+      --success-soft: rgba(52, 211, 153, 0.14);
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.14);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 14px 40px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+      line-height: 1.65;
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .badge-success { background: var(--success-soft); color: var(--success); }
+    .badge-warning { background: var(--warning-soft); color: var(--warning); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      line-height: 1.4;
+    }
+    h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      line-height: 1.4;
+    }
+    p { margin: 0; }
+    .muted { color: var(--muted); font-size: 13px; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .btn:hover { border-color: var(--primary); }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .kpi {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); }
+    .kpi-val { font-size: 16px; font-weight: 700; margin: 2px 0; }
+    .kpi-sub { font-size: 12px; color: var(--muted); }
+    .c-primary { color: var(--primary); }
+    .c-success { color: var(--success); }
+    .c-warning { color: var(--warning); }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { border-color: var(--primary); }
+    .tab-btn[data-active="true"] {
+      background: var(--primary);
+      color: var(--primary-text);
+      border-color: var(--primary);
+    }
+
+    .section { display: flex; flex-direction: column; gap: 16px; }
+    .hidden { display: none !important; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-split { display: grid; grid-template-columns: 5fr 7fr; gap: 14px; }
+
+    .subcard {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .bar-group { display: flex; flex-direction: column; gap: 14px; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+    .bar-track { height: 8px; border-radius: 999px; background: var(--surface-alt); border: 1px solid var(--border); overflow: hidden; margin-bottom: 5px; }
+    .bar-fill { height: 100%; border-radius: 999px; }
+
+    .step-list { display: flex; flex-direction: column; gap: 10px; }
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .step-item.highlight { border-color: var(--primary); }
+    .step-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+    .step-item.highlight .step-tag {
+      background: var(--primary);
+      color: var(--primary-text);
+      border-color: var(--primary);
+    }
+
+    .chain-node {
+      text-align: left;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      cursor: pointer;
+      color: var(--text);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .chain-node:hover, .chain-node[data-active="true"] {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+    .chain-detail {
+      margin-top: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .pill {
+      font-size: 12px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 10px 10px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; white-space: nowrap; }
+    .nowrap { white-space: nowrap; }
+
+    .check-list { display: flex; flex-direction: column; gap: 8px; }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      cursor: pointer;
+    }
+    .check-item:hover { border-color: var(--primary); }
+    .check-item input { margin-top: 3px; accent-color: var(--primary); cursor: pointer; }
+    .done-text { text-decoration: line-through; color: var(--muted); }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding-top: 4px;
+    }
+
+    @media (max-width: 820px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3, .grid-2, .grid-split { grid-template-columns: 1fr; }
+      h1 { font-size: 19px; }
+    }
+
+    @media print {
+      body { background: #ffffff; color: #000000; padding: 0; }
+      .actions, .tabs { display: none !important; }
+      .section.hidden { display: flex !important; }
+      .card { box-shadow: none; break-inside: avoid; margin-bottom: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Executive Header -->
+    <header class="card">
+      <div class="header-top">
+        <div>
+          <div class="meta-row">
+            <span class="badge">產業深度研究報告（獨立分享版）</span>
+            <span>焦點：AI ASIC × CPO × 日月光投控（3711）</span>
+            <span>·</span>
+            <span>更新：2026-12-06</span>
+          </div>
+          <h1>光進銅退、AI ASIC 爆發與日月光（3711）結構性機運分析</h1>
+          <p class="muted">
+            拆解「雲端自研 ASIC → 聯發科 × Ayar Labs × 台積電 COUPE → 日月光 LEAP 封測與系統整合」核心價值鏈
+          </p>
+        </div>
+        <div class="actions">
+          <button type="button" id="theme-toggle" class="btn">🌙 切換深色模式</button>
+          <button type="button" onclick="window.print()" class="btn">🖨️ 列印 / 存 PDF</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">聯發科 AI ASIC 2027 目標</div>
+          <div class="kpi-val c-primary">~160 億美元</div>
+          <div class="kpi-sub">挑戰全球 ~20% 市占</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">日月光 LEAP 先進封測</div>
+          <div class="kpi-val c-success">40 億 → 80 億美元</div>
+          <div class="kpi-sub">2026 破 40 億 · 2027 拚倍增</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">日月光 CPO 進度</div>
+          <div class="kpi-val">2026 Q4 量產</div>
+          <div class="kpi-sub">2027 估貢獻逾 5 億美元</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">封測毛利結構質變</div>
+          <div class="kpi-val c-warning">邁向 30% 新基準</div>
+          <div class="kpi-sub">寄託模式降低初期折舊風險</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs" aria-label="報告章節">
+      <button type="button" data-tab="asic" class="tab-btn">🧠 AI ASIC 深度解析</button>
+      <button type="button" data-tab="overview" class="tab-btn">🌐 供應鏈三層分工圖</button>
+      <button type="button" data-tab="opportunities" class="tab-btn">🚀 日月光四大機運與數據</button>
+      <button type="button" data-tab="risks" class="tab-btn">⚠️ 風險評估與追蹤清單</button>
+    </nav>
+
+    <!-- TAB 1: AI ASIC -->
+    <section id="tab-asic" class="section">
+      <div class="card">
+        <h2>🔥 為什麼「雲端自研 AI ASIC」必須綁定光互連（CPO）？</h2>
+        <div class="grid-3">
+          <div class="subcard">
+            <h3 class="c-primary">1. 雲端巨頭去單一 GPU 依賴</h3>
+            <p class="muted">Google（TPU）、Meta（MTIA）、AWS、Microsoft 為壓低 AI 訓練與推論總成本，全面擴大自研客製化 <b>AI ASIC</b>，形成與通用 GPU 並駕齊驅的龐大市場。</p>
+          </div>
+          <div class="subcard">
+            <h3 class="c-primary">2. 「去整合（Disaggregated）」架構崛起</h3>
+            <p class="muted">過去 Google 高度依賴博通一條龍（Turnkey）代工而承擔高昂 HBM 加價；現改採<b>去整合模式</b>——自留運算核心，把<b>高速 SerDes 與 I/O Die</b> 拆給聯發科等夥伴合作！</p>
+          </div>
+          <div class="subcard">
+            <h3 class="c-primary">3. 百萬顆叢集撞上「銅線極限」</h3>
+            <p class="muted">AI 叢集邁向百萬顆 ASIC 互連後，銅線在傳輸距離與每 Bit 功耗到達物理瓶頸。<b>224G/400G+ SerDes ＋ CPO 光互連</b>成為奪下次世代 ASIC 大單的入場券。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-split">
+        <div class="card">
+          <h2>📊 全球 AI 運算 ASIC 競爭格局（2026–2027 推估）</h2>
+          <div class="bar-group">
+            <div>
+              <div class="bar-head">
+                <span>Broadcom（博通）· 既有霸主</span>
+                <span class="c-primary">~60%</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:60%; background: var(--primary);"></div></div>
+              <p class="muted">深耕 Google、Meta 多世代大型客製化專案，Turnkey 整合能力最強。</p>
+            </div>
+            <div>
+              <div class="bar-head">
+                <span>聯發科（2454）· 最強黑馬 ⭐</span>
+                <span class="c-success">目標 ~20%</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:20%; background: var(--success);"></div></div>
+              <p class="muted">切入 Google TPU（v8/v9 等）SerDes 與 I/O Die；2027 目標營收 <b>160 億美元</b>，並瞄準 TPU v10 與 Meta MTIA。</p>
+            </div>
+            <div>
+              <div class="bar-head">
+                <span>Marvell ＆ 台系設計服務（世芯／創意等）</span>
+                <span class="muted">~20%</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:20%; background: var(--warning);"></div></div>
+              <p class="muted">各據 AWS、微軟等客製化晶片版圖，惟部分專案面臨聯發科強勢崛起競爭。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>⚡ 聯發科「ASIC ＋ 光互連」升級，如何把紅利灌進日月光？</h2>
+          <div class="step-list">
+            <div class="step-item">
+              <span class="step-tag">STEP 1</span>
+              <div>
+                <h3>聯發科補齊「最後一塊拼圖」</h3>
+                <p class="muted">2026/12 攜手 Ayar Labs 基於台積電 COUPE 完成多款光引擎 Tape-out（單波長 200G、OCI-MSA、NPO/CPO），從「高速電訊號 SerDes」進化成「光電全能 ASIC 平台」。</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <span class="step-tag">STEP 2</span>
+              <div>
+                <h3>Chiplet 小晶片讓「先進封裝面積與工序」倍增</h3>
+                <p class="muted">去整合 ASIC（算力晶粒＋多顆 I/O Die＋HBM＋光學引擎）全面湧向 2.5D/3D 先進封裝；台積電 CoWoS 長期滿載，迫使訂單加速外溢！</p>
+              </div>
+            </div>
+            <div class="step-item highlight">
+              <span class="step-tag">STEP 3</span>
+              <div>
+                <h3>日月光（3711）吃下「封裝外溢 ＋ 高階測試 ＋ CPO 量產」</h3>
+                <p class="muted">透過 <b>LEAP</b>、<b>FOCoS-Bridge</b> 與<b>全製程封裝</b>承接外溢（LEAP 2026 破 40 億美元、2027 拚倍增至 80 億美元），同時 AI ASIC 複雜度激增讓測試工時翻倍，推升獲利結構質變！</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Supply Chain -->
+    <section id="tab-overview" class="section hidden">
+      <div class="card">
+        <div class="header-top" style="margin-bottom:12px;">
+          <h2 style="margin:0;">🔗 矽光子（CPO）與 AI ASIC 生態系三層分工互動圖</h2>
+          <span class="muted">點擊任一層級看詳細定位</span>
+        </div>
+        <div class="grid-3">
+          <button type="button" data-chain="design" class="chain-node">
+            <div class="meta-row"><span class="badge">第 1 層｜架構設計</span><span>ASIC ＆ 光引擎</span></div>
+            <h3>聯發科 × Ayar Labs</h3>
+            <p class="muted">SerDes + 客製化 AI ASIC 結合量產級光學引擎，搶攻 CSP 算力與交換器大單。</p>
+          </button>
+          <button type="button" data-chain="foundry" class="chain-node">
+            <div class="meta-row"><span class="badge">第 2 層｜前段晶圓</span><span>COUPE ＆ CoWoS</span></div>
+            <h3>台積電（TSMC）</h3>
+            <p class="muted">主導 PIC 前端製程、SoIC 3D 異質堆疊、PDK 與 CoWoS 前段中介層。</p>
+          </button>
+          <button type="button" data-chain="osat" class="chain-node">
+            <div class="meta-row"><span class="badge badge-success">第 3 層｜後段封測＋系統</span><span>本次主角 ⭐</span></div>
+            <h3>日月光投控（3711）</h3>
+            <p class="muted">承接外溢先進封裝（LEAP / FOCoS）、高難度光電測試與環旭（USI）系統級組裝。</p>
+          </button>
+        </div>
+
+        <div class="chain-detail">
+          <h3 id="chain-title" class="c-primary"></h3>
+          <p id="chain-body" style="font-size:13px;"></p>
+          <div id="chain-tags" class="tag-row"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>⚡ 聯發科 × Ayar Labs 關鍵技術規格</h2>
+        <div class="grid-3">
+          <div class="subcard">
+            <h3>協議與頻寬標準</h3>
+            <p class="muted">涵蓋多世代 <b>OCI-MSA</b> 標準規範，達成<b>單波長 200 Gbps</b> 超高頻寬，已邁入晶片送樣評估階段。</p>
+          </div>
+          <div class="subcard">
+            <h3>雙軌部署形態</h3>
+            <p class="muted">同時支援<b>近封裝光學（NPO）</b>與<b>共同封裝光學（CPO）</b>，彈性對接不同世代 AI 資料中心架構。</p>
+          </div>
+          <div class="subcard">
+            <h3>全維度 AI 互連</h3>
+            <p class="muted">滿足 GPU/TPU/ASIC 及次世代交換器在 <b>Scale-out / Scale-up / Scale-in</b> 的極致低延遲與高能效比。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Opportunities -->
+    <section id="tab-opportunities" class="section hidden">
+      <div class="grid-2">
+        <article class="card">
+          <div class="meta-row"><span class="badge">機運 01｜產能外溢</span><span class="c-success" style="font-weight:700;">LEAP 2027 拚 80 億美元</span></div>
+          <h3>承接 CoWoS 與 AI ASIC 後段外溢紅利</h3>
+          <p class="muted">隨台積電聚焦前段 PIC 與 CoWoS 中介層，日月光透過 <b>LEAP</b> 與 <b>FOCoS-Bridge</b> 承接 on-substrate 與次系統封裝。2026 年 LEAP 營收破 <b>40 億美元</b>（全製程估約 3 億美元），2027 年 LEAP 挑戰倍增至 <b>80 億美元</b>、全製程突破 <b>10 億美元</b>。</p>
+        </article>
+        <article class="card">
+          <div class="meta-row"><span class="badge">機運 02｜毛利護城河</span><span class="c-success" style="font-weight:700;">封測毛利上看 30%</span></div>
+          <h3>光電異質整合帶動高毛利與定價權</h3>
+          <p class="muted">光電共封裝須在次微米精度攻克光學耦合、<b>CTE 熱膨脹差</b>與高功耗散熱，轉換成本極高。高毛利業務推升日月光跳脫傳統 15%～20% 格局，朝 <b>30% 毛利新基準</b>邁進；CPO 已於 <b>2026 Q4 量產</b>，2027 估貢獻逾 <b>5 億美元</b>。</p>
+        </article>
+        <article class="card">
+          <div class="meta-row"><span class="badge">機運 03｜測試印鈔機</span><span class="c-success" style="font-weight:700;">福雷砸逾 1,150 億擴產</span></div>
+          <h3>AI ASIC 高速化拉長測試時間與 ASP</h3>
+          <p class="muted">AI ASIC 功耗與電晶體激增，光學同調校準、高功率 <b>Burn-in 老化測試</b>與晶圓針測工時倍增，拉升測試單價（ASP）。旗下台灣福雷電子在高雄楠梓、大社、仁武豪砸逾 <b>1,150 億元</b>大擴產，全年資本支出達 <b>115 億美元</b>新高。</p>
+        </article>
+        <article class="card">
+          <div class="meta-row"><span class="badge">機運 04｜雙軌統包</span><span class="c-success" style="font-weight:700;">ATM + USI 環旭</span></div>
+          <h3>「封測 + EMS」貫穿至機櫃系統級整合</h3>
+          <p class="muted">次世代 AI 機櫃對水冷、電源分配（PDN）與光纖整線要求極高。日月光結合半導體封測（ATM）與旗下<b>環旭電子（USI）</b>系統代工，提供從晶片、模組到系統級組裝（SiP / Box Build）的獨家統包實力。</p>
+        </article>
+      </div>
+
+      <div class="card">
+        <h2>📋 日月光（3711）2026–2027 成長引擎對照表</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>業務引擎</th>
+                <th>2026 進度／規模</th>
+                <th>2027 目標／預估</th>
+                <th>關鍵驅動力</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="nowrap"><b>LEAP 先進封測</b></td>
+                <td class="nowrap">突破 40 億美元</td>
+                <td class="nowrap c-success"><b>拚倍增至 ~80 億美元</b></td>
+                <td>台積電 CoWoS 滿載外溢 ＋ AI ASIC / GPU 導入 Chiplet</td>
+              </tr>
+              <tr>
+                <td class="nowrap"><b>全製程先進封裝</b></td>
+                <td class="nowrap">估約 3 億美元</td>
+                <td class="nowrap c-success"><b>突破 10 億美元</b></td>
+                <td>FOCoS-Bridge 等類 CoWoS 方案全面放量</td>
+              </tr>
+              <tr>
+                <td class="nowrap"><b>CPO 矽光子封裝</b></td>
+                <td class="nowrap">2026 Q4 正式量產</td>
+                <td class="nowrap c-success"><b>貢獻逾 5 億美元</b></td>
+                <td>光進銅退商用落地；初期採客戶設備寄託（Consignment）降折舊風險</td>
+              </tr>
+              <tr>
+                <td class="nowrap"><b>高階測試 ＆ 擴產</b></td>
+                <td class="nowrap">CapEx 上調至 115 億美元</td>
+                <td class="nowrap c-primary"><b>封測毛利朝 30% 穩固</b></td>
+                <td>福雷楠梓／仁武大擴產，吃下 AI ASIC 高工時 Burn-in 測試</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Risks -->
+    <section id="tab-risks" class="section hidden">
+      <div class="grid-2">
+        <div class="card">
+          <div class="meta-row"><span class="badge badge-warning">風險 01｜技術量產面</span><span>影響：放量節奏</span></div>
+          <h3>良率爬坡與高溫光衰退挑戰</h3>
+          <p class="muted">CPO 仰賴極高精度的<b>光纖陣列主動對準（Active Alignment）</b>，並須克服高溫熱循環下的光衰退問題。從 Tape-out 送樣到 2027 大規模商用放量的良率爬坡速度，將直接牽動實際營收認列節奏。</p>
+        </div>
+        <div class="card">
+          <div class="meta-row"><span class="badge badge-danger">風險 02｜資本與競爭面</span><span>影響：折舊與 ROIC</span></div>
+          <h3>高資本支出折舊 vs CSP 需求節奏</h3>
+          <p class="muted">雖 CPO 初期導入<b>設備寄託（Consignment）</b>模式有效緩衝折舊壓力，但全年資本支出高達 <b>115 億美元</b>；若未來雲端 CSP 縮減 AI ASIC 支出或前段晶圓廠先進封裝自建比例變化，新廠稼動率與 ROIC 仍須密切追蹤。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="header-top" style="margin-bottom:10px;">
+          <div>
+            <h2 style="margin-bottom:2px;">🔍 法說會與產業追蹤檢核清單（可互動勾選）</h2>
+            <p class="muted">勾選紀錄會自動儲存在瀏覽器中，方便後續追蹤驗證</p>
+          </div>
+          <span id="check-progress" class="badge">已追蹤 0 / 6</span>
+        </div>
+        <div id="checklist" class="check-list"></div>
+      </div>
+    </section>
+
+    <footer>
+      註：本報告整合自個人產業研究筆記與 2026 年底公開財經媒體／法人研調資訊，僅供產業學習與交流參考，不構成個別投資買賣建議。
+    </footer>
+
+  </div>
+
+  <script>
+    // Theme toggle
+    const themeBtn = document.getElementById('theme-toggle');
+    function setTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      themeBtn.textContent = t === 'dark' ? '☀️ 切換淺色模式' : '🌙 切換深色模式';
+      try { localStorage.setItem('ase_cpo_theme', t); } catch (e) {}
+    }
+    themeBtn.addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-theme') || 'light';
+      setTheme(cur === 'dark' ? 'light' : 'dark');
+    });
+    try {
+      const saved = localStorage.getItem('ase_cpo_theme');
+      if (saved === 'dark') setTheme('dark');
+    } catch (e) {}
+
+    // Tabs
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const secMap = {
+      asic: document.getElementById('tab-asic'),
+      overview: document.getElementById('tab-overview'),
+      opportunities: document.getElementById('tab-opportunities'),
+      risks: document.getElementById('tab-risks')
+    };
+    function switchTab(id) {
+      tabBtns.forEach(b => b.setAttribute('data-active', b.dataset.tab === id ? 'true' : 'false'));
+      Object.entries(secMap).forEach(([k, el]) => el.classList.toggle('hidden', k !== id));
+    }
+    tabBtns.forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+    switchTab('asic');
+
+    // Supply Chain Interactive Diagram
+    const CHAIN = {
+      design: {
+        title: '第 1 層｜聯發科（2454）× Ayar Labs：AI ASIC 算力＋高速光互連設計',
+        body: '聯發科憑藉切入 Google TPU 的高速 SerDes 與 I/O Die 實力，再結盟 Ayar Labs 完成基於 COUPE 的光學引擎 Tape-out，補齊 200G 單波長光互連能力，全力衝刺 2027 年 160 億美元 AI ASIC 營收與 ~20% 全球市占。',
+        tags: ['Google TPU / Meta MTIA', 'SerDes + I/O Die', 'OCI-MSA 200G', '2027 目標 160 億美元']
+      },
+      foundry: {
+        title: '第 2 層｜台積電（TSMC）：COUPE 矽光子平台與前段晶圓級整合',
+        body: '以 COUPE 平台主導 PIC 前端製程、SoIC 3D 異質晶粒堆疊與矽光子 PDK，搭配 CoWoS 前段中介層建立垂直整合生態；同時因產能滿載，將大量後段先進封裝與測試需求外溢至策略封測夥伴。',
+        tags: ['COUPE 平台', 'PIC 前端製程', 'SoIC 3D 堆疊', 'CoWoS 中介層']
+      },
+      osat: {
+        title: '第 3 層｜日月光投控（3711）：後段封測承接、高階測試與系統級整合',
+        body: '憑藉 LEAP、FOCoS-Bridge 與楠梓／仁武擴產承接台積電外溢紅利（LEAP 2026 破 40 億美元、2027 拚倍增），CPO 已於 2026 Q4 量產，再結合台灣福雷高階測試與環旭（USI）EMS 統包，推動封測毛利邁向 30% 新常態。',
+        tags: ['LEAP 40億→80億美元', 'CPO 2026 Q4 量產', '福雷高階測試', 'ATM + USI EMS']
+      }
+    };
+    const chainNodes = document.querySelectorAll('.chain-node');
+    const cTitle = document.getElementById('chain-title');
+    const cBody = document.getElementById('chain-body');
+    const cTags = document.getElementById('chain-tags');
+    function selectChain(key) {
+      const d = CHAIN[key];
+      if (!d) return;
+      chainNodes.forEach(n => n.setAttribute('data-active', n.dataset.chain === key ? 'true' : 'false'));
+      cTitle.textContent = d.title;
+      cBody.textContent = d.body;
+      cTags.innerHTML = d.tags.map(t => `<span class="pill">${t}</span>`).join('');
+    }
+    chainNodes.forEach(n => n.addEventListener('click', () => selectChain(n.dataset.chain)));
+    selectChain('osat');
+
+    // Checklist with safe localStorage
+    const WATCH = [
+      { id: 'w1', label: '聯發科 AI ASIC 新客戶進度（Google 次世代 TPU / Meta MTIA 等）', sub: '驗證 2027 年 160 億美元營收目標與 20% 市占是否如期推進。' },
+      { id: 'w2', label: 'Ayar Labs × 聯發科 COUPE 光引擎送樣後的客戶認證進度', sub: '確認從 Tape-out 送樣順利轉化為 2027 年 NPO / CPO 實質放量訂單。' },
+      { id: 'w3', label: '日月光 LEAP（目標 80 億美元）與全製程封裝（目標 10 億美元+）季成長', sub: '追蹤 CoWoS 外溢與 FOCoS-Bridge 在法說會的實際營收貢獻。' },
+      { id: 'w4', label: '日月光封測事業毛利率是否站穩 30% 新基準', sub: '檢驗高毛利 AI ASIC 封裝與高單價測試對獲利結構的實質拉抬。' },
+      { id: 'w5', label: 'CPO 量產良率與「設備寄託（Consignment）」模式延續狀況', sub: '觀察 2027 年 CPO 5 億美元營收目標達成度與折舊控管成效。' },
+      { id: 'w6', label: '雲端四大 CSP 資本支出指引 ＆ 日月光 115 億美元 CapEx 稼動率', sub: '防範終端資本支出放緩帶來的稼動率與 ROIC 壓力。' }
+    ];
+    let state = {};
+    try { state = JSON.parse(localStorage.getItem('ase_cpo_watch') || '{}'); } catch (e) {}
+
+    const listEl = document.getElementById('checklist');
+    const progEl = document.getElementById('check-progress');
+    function renderChecks() {
+      const done = Object.values(state).filter(Boolean).length;
+      progEl.textContent = `已追蹤 ${done} / ${WATCH.length}`;
+      listEl.innerHTML = WATCH.map(item => `
+        <label class="check-item">
+          <input type="checkbox" data-wid="${item.id}" ${state[item.id] ? 'checked' : ''} />
+          <div>
+            <div style="font-weight:600; font-size:13px;" class="${state[item.id] ? 'done-text' : ''}">${item.label}</div>
+            <div class="muted" style="font-size:12px;">${item.sub}</div>
+          </div>
+        </label>
+      `).join('');
+      listEl.querySelectorAll('input').forEach(cb => {
+        cb.addEventListener('change', e => {
+          state[e.target.dataset.wid] = e.target.checked;
+          try { localStorage.setItem('ase_cpo_watch', JSON.stringify(state)); } catch (err) {}
+          renderChecks();
+        });
+      });
+    }
+    renderChecks();
+  </script>
+</body>
+</html>
